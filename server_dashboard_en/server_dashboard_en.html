@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYS//STATS</title>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="scan-line"></div>
+<header>
+<div class="logo">SYS<span>//</span>STATS</div>
+<div class="status-pill">
+<div class="pulse"></div>
+<span id="status-text">ONLINE</span>
+</div>
+<div class="timestamp" id="ts">—</div>
+</header>
+<main>
+<!-- TOP ROW: 4 panels containing Gauges and Stats -->
+<div class="top-row">
+<!-- CPU GAUGE -->
+<div class="panel" style="--accent-line: var(--accent)">
+<div class="corner corner-tl"></div>
+<div class="corner corner-br"></div>
+<div class="panel-label">CPU Load</div>
+<div class="gauge-wrap">
+<svg class="gauge-svg" height="90" viewbox="0 0 160 100" width="140">
+<path class="gauge-bg" d="M 17 90 A 63 63 0 0 1 143 90" stroke-linecap="round"></path>
+<path class="gauge-fill" d="M 17 90 A 63 63 0 0 1 143 90" id="gauge-cpu-fill" stroke="var(--accent)" stroke-dasharray="198" stroke-dashoffset="198"></path>
+<text class="gauge-text" id="gauge-cpu-text" x="80" y="80">0%</text>
+<text class="gauge-sublabel" x="80" y="98">PERCENT</text>
+</svg>
+</div>
+<div class="stat-sub" id="cpu-cores" style="text-align: center; margin-top: -5px;">— Cores</div>
+</div>
+<!-- RAM GAUGE -->
+<div class="panel" style="--accent-line: #a855f7">
+<div class="corner corner-tl"></div>
+<div class="corner corner-br"></div>
+<div class="panel-label">RAM Usage</div>
+<div class="gauge-wrap">
+<svg class="gauge-svg" height="90" viewbox="0 0 160 100" width="140">
+<path class="gauge-bg" d="M 17 90 A 63 63 0 0 1 143 90" stroke-linecap="round"></path>
+<path class="gauge-fill" d="M 17 90 A 63 63 0 0 1 143 90" id="gauge-ram-fill" stroke="#a855f7" stroke-dasharray="198" stroke-dashoffset="198"></path>
+<text class="gauge-text" id="gauge-ram-text" x="80" y="80">0%</text>
+<text class="gauge-sublabel" x="80" y="98">PERCENT</text>
+</svg>
+</div>
+<div class="stat-sub" id="ram-abs" style="text-align: center; margin-top: -5px;">— / — GB</div>
+</div>
+<!-- DISK GAUGE (Replaced old Bar Card) -->
+<div class="panel" style="--accent-line: var(--accent2)">
+<div class="corner corner-tl"></div>
+<div class="corner corner-br"></div>
+<div class="panel-label">Disk Usage</div>
+<div class="gauge-wrap">
+<svg class="gauge-svg" height="90" viewbox="0 0 160 100" width="140">
+<path class="gauge-bg" d="M 17 90 A 63 63 0 0 1 143 90" stroke-linecap="round"></path>
+<path class="gauge-fill" d="M 17 90 A 63 63 0 0 1 143 90" id="gauge-disk-fill" stroke="var(--accent2)" stroke-dasharray="198" stroke-dashoffset="198"></path>
+<text class="gauge-text" id="gauge-disk-text" x="80" y="80">0%</text>
+<text class="gauge-sublabel" x="80" y="98">PERCENT</text>
+</svg>
+</div>
+<div class="stat-sub" id="disk-abs" style="text-align: center; margin-top: -5px;">— / — GB</div>
+</div>
+<!-- BANNED -->
+<div class="panel" style="--accent-line: var(--danger)">
+<div class="corner corner-tl"></div>
+<div class="corner corner-br"></div>
+<div class="panel-label">Banned IPs</div>
+<div class="banned-num" id="banned-val">—</div>
+<div class="stat-unit" style="margin-top:8px">TOTAL BLOCKED</div>
+</div>
+</div>
+<!-- HISTORY TOGGLE -->
+<div style="display:flex; gap:12px; align-items:center;">
+<button class="btn" id="history-btn" onclick="toggleHistory()">▼ HIDE HISTORY</button>
+</div>
+<!-- HISTORY SECTION (Standardmäßig geöffnet) -->
+<div class="history-section open" id="history-section">
+<div class="chart-area">
+<div class="history-header">
+<div class="history-title">HISTORY: MOST RECENT ENTRIES</div>
+<div id="hist-count" style="font-family:var(--mono);font-size:0.65rem;color:var(--muted);">—</div>
+</div>
+<canvas height="200" id="history-chart"></canvas>
+</div>
+</div>
+</main>
+<footer class="footer">
+<span>SYS//STATS v1.0 · Hourly refresh · Displays up to 3 days</span>
+<span id="footer-ts">—</span>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
