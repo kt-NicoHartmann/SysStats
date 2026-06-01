@@ -47,7 +47,6 @@ start sysstats_en.html
 ```
 
 Alternatively, use an extension like Live Server in VS Code to host it locally.
-Credits & Licenses
 
 > **Note**: The repository includes a sample sys_stats.json file with real system data for demonstration purposes. To use this dashboard for your own setup, uncomment the original loadData() function in script.js, remove the local data array and the local version of the loadData() function, and replace sys_stats.json with your own system metrics.
 
